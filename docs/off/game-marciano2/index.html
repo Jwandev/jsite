@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="screen-orientation" content="landscape">
 <title>Marciano vs Pedreiros 2</title>
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="Marciano vs Pedreiros 2">
@@ -674,7 +673,7 @@ function togglePause() {
   if (state === 'play') { state = 'paused'; showPanel('pause'); }
   else if (state === 'paused') { state = 'play'; showPanel(null); }
 }
-document.querySelectorAll('.dif button').forEach(b => b.onclick = () => { difK = b.dataset.d; D = DIF[difK]; ac(); newGame(); });
+document.querySelectorAll('.dif button').forEach(b => b.onclick = () => { difK = b.dataset.d; D = DIF[difK]; ac(); newGame(); if (matchMedia('(pointer:coarse)').matches) { try { const fs = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (fs && fs.then) fs.then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {})).catch(() => {}); } catch (e) {} } });
 document.getElementById('verRank').onclick = () => { loadRank(); renderRank('rkfull', null); showPanel('rank'); };
 document.getElementById('rkback').onclick = () => showPanel('menu');
 document.getElementById('again').onclick = () => newGame();
