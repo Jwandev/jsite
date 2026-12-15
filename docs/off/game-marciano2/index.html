@@ -234,11 +234,12 @@ function startWave() {
   if (wave >= 3 && Math.random() < .45 + wave * .04) spawnQ.push({ at: 1.5, f: () => mk('pesado', 70 + Math.random() * (W - 140), -50, 0, 70) });
 }
 const FALAS = {
-  eloyse: [['ELOYSE', 'Marciano! Cadê o relatório que eu pedi ontem?!'], ['MARCIANO', 'Relatório? Eu só vim por amor...'], ['ELOYSE', 'Então vai levar grampo, régua e caneta na cabeça!']],
-  eloyse_preta: [['ELOYSE', 'Voltei. E dessa vez trouxe a régua de 50 centímetros.'], ['MARCIANO', 'Mudou até a camisa... agora é sério.']],
-  mestre: [['MESTRE DE OBRAS', 'Ô marciano! Isso aqui é obra, não é parque de diversão!'], ['MARCIANO', 'Mestre, eu só tô de passagem...'], ['MESTRE DE OBRAS', 'Pessoal, REBOCO NELE!']],
-  biel: [['CHEFE BIEL', 'Então você chegou até aqui...'], ['MARCIANO', 'Biel?! Mas você não tava de folga?'], ['CHEFE BIEL', 'Prepare-se pra conhecer a CONFUSÃO!']]
+  eloyse: [['ELOYSE', 'FECHA A PORTAAAAA!!!'], ['MARCIANO', 'Calma, eu só vim por amor...'], ['ELOYSE', 'Aí dentu.'], ['ELOYSE', 'E sua gola tá errada.']],
+  eloyse_preta: [['ELOYSE', 'Tô muito mole mermo...'], ['MARCIANO', 'Então dá pra eu passar?'], ['ELOYSE', 'Sou sapatão não, porra!']],
+  mestre: [['MESTRE DE OBRAS', 'Aí dênto.'], ['MARCIANO', 'Ô mestre, eu só tô de passagem...'], ['MESTRE DE OBRAS', 'AÍ DÊNTO!!!']],
+  biel: [['CHEFE BIEL', 'Tá entendendo, major?'], ['MARCIANO', 'Biel?! Mas você não tava de folga?'], ['CHEFE BIEL', 'Vixe, macho!'], ['CHEFE BIEL', 'Filho....'], ['CHEFE BIEL', 'ARROCHE!']]
 };
+const BORDOES = { eloyse: ['FECHA A PORTAAAA!!!', 'Aí dentu!', 'Sua gola tá errada!', 'Tô muito mole mermo', 'Sou sapatão não, porra!'], mestre: ['Aí dênto!', 'AÍ DÊNTO!!!'], biel: ['Tá entendendo, major?', 'Arroche!', 'Vixe, macho!', 'Filho....'] };
 let dlgQ = [], dlgImgKey = '';
 function startDialog(kind, img) {
   dlgQ = (FALAS[kind] || []).slice(); dlgImgKey = img; if (!dlgQ.length) return;
@@ -461,6 +462,7 @@ function update(dt) {
   // chefe
   if (boss) {
     const b = boss; b.t += dt; if (b.hit > 0) b.hit -= dt;
+    if (!b.enter) { b.sayT = (b.sayT === undefined ? 2 : b.sayT) - dt; if (b.sayT <= 0) { b.say = pick(BORDOES[b.kind] || ['...']); b.sayLeft = 2.2; b.sayT = 5 + Math.random() * 3; } if (b.sayLeft > 0) b.sayLeft -= dt; }
     if (b.enter) { b.y += 90 * dt; if (b.y >= 240) { b.y = 240; b.enter = false; b.t = 0; } }
     else {
       b.x = W / 2 + Math.sin(b.t * .7) * 140; b.y = 240 + Math.sin(b.t * 1.3) * 20;
@@ -755,6 +757,9 @@ function draw() {
   for (const b of eshots) drawShot(b);
   SCREEN();
   if (state !== 'menu') drawObstFront();
+  if (boss && boss.sayLeft > 0 && boss.say) { const sx = SW - boss.y, sy = Math.max(70, boss.x - 105); ctx.font = '900 16px system-ui'; const tw = ctx.measureText(boss.say).width + 22;
+    const bx = Math.min(SW - tw - 6, Math.max(6, sx - tw / 2)); ctx.fillStyle = '#fff'; ctx.strokeStyle = '#000'; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(bx, sy - 16, tw, 32, 10); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(sx - 8, sy + 15); ctx.lineTo(sx, sy + 28); ctx.lineTo(sx + 8, sy + 15); ctx.fill(); ctx.fillStyle = '#111'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(boss.say, bx + tw / 2, sy + 1); }
   if (flash > 0) { ctx.fillStyle = 'rgba(255,255,255,' + Math.min(.6, flash) + ')'; ctx.fillRect(0, 0, SW, SH); }
   if (P && state !== 'menu') drawHUD();
 }
