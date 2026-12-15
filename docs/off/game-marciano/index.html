@@ -593,7 +593,7 @@ function setRank(list) { rankList = list.filter(r => r && typeof r.score === 'nu
 setRank(localRank());
 async function loadRank() {
   if (useSB()) {
-    try { const r = await fetch(SB.url + '?select=id,nome,score,dif,onda&order=score.desc&limit=50', { headers: sbH() }); if (!r.ok) throw 0; setRank((await r.json()).map(x => Object.assign({}, x, { id: 's' + x.id }))); document.getElementById('rkstat').textContent = 'Ranking geral (todo mundo que joga)'; }
+    try { const r = await fetch(SB.url + '?select=id,nome,score,dif,onda&jogo=eq.1&order=score.desc&limit=50', { headers: sbH() }); if (!r.ok) throw 0; setRank((await r.json()).map(x => Object.assign({}, x, { id: 's' + x.id }))); document.getElementById('rkstat').textContent = 'Ranking geral (todo mundo que joga)'; }
     catch (e) { document.getElementById('rkstat').textContent = 'Ranking deste aparelho (sem internet?)'; }
     if (state === 'over') renderRank('rkover', lastId); else renderRank('rkfull', null);
     return;
@@ -619,7 +619,7 @@ document.getElementById('fsave').addEventListener('submit', async e => {
   const loc = localRank(); loc.push(reg); try { localStorage.setItem('mvp_rank', JSON.stringify(loc.sort((a, b) => b.score - a.score).slice(0, 50))); } catch (er) {}
   let msgEl = document.getElementById('rkmsg');
   if (useSB()) {
-    try { const r = await fetch(SB.url, { method: 'POST', headers: Object.assign({ Prefer: 'return=representation' }, sbH()), body: JSON.stringify({ nome, score, dif: D.nome, onda: wave }) }); if (!r.ok) throw 0; const row = (await r.json())[0]; lastId = 's' + row.id; msgEl.textContent = 'Salvo no ranking geral!'; await loadRank(); }
+    try { const r = await fetch(SB.url, { method: 'POST', headers: Object.assign({ Prefer: 'return=representation' }, sbH()), body: JSON.stringify({ nome, score, dif: D.nome, onda: wave, jogo: 1 }) }); if (!r.ok) throw 0; const row = (await r.json())[0]; lastId = 's' + row.id; msgEl.textContent = 'Salvo no ranking geral!'; await loadRank(); }
     catch (er) { setRank(loc); msgEl.textContent = 'Sem conexão: salvo só neste aparelho.'; renderRank('rkover', lastId); }
   } else if (rankDb) {
     try { const r = Object.assign({}, reg); delete r.id; await rankDb.doc('ranking/' + lastId).set(r); msgEl.textContent = 'Salvo no ranking geral!'; await loadRank(); }
