@@ -196,6 +196,7 @@ function spawnBoss() {
   if (fase === 4) { boss.img = 'biel'; boss.name = 'CHEFE BIEL'; boss.ammo = ['massa', 'carregador', 'prumo', 'esquadro', 'regua', 'caneta', 'marreta', 'martelo', 'lapis']; msg('CHEFE FINAL: BIEL!', 3); }
   else if (eloyse) { boss.img = fase === 2 ? 'eloyse_preta' : 'eloyse'; boss.name = 'ELOYSE'; boss.ammo = ['regua', 'caneta', 'lapis', 'grampo']; msg('A ELOYSE SAIU DO ESCRITÓRIO!', 2.5); }
   else { boss.img = 'mestre_' + MESTRE_CORES[mestreCount++ % MESTRE_CORES.length]; boss.name = 'MESTRE DE OBRAS'; boss.ammo = ['massa', 'massa', 'tijolo']; msg('O MESTRE DE OBRAS CHEGOU!', 2.5); }
+  boss.say = ENTRADA[boss.img === 'eloyse_preta' ? 'eloyse_preta' : boss.kind]; boss.sayLeft = 0; boss.sayT = 6;
   boss.max = boss.hp = (260 + wave * 45) * (boss.kind === 'biel' ? 1.7 : 1) * D.hp;
   beep(110, .6, 'sawtooth', .08, -50);
 }
@@ -205,6 +206,8 @@ function massa(x, y, ang, sp, k = 'massa') {
   eshots.push({ k, x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, r: 8, rot: Math.random() * 6, spin: (Math.random() - .5) * (k === 'massa' ? 8 : 12), seed: Math.random() * 10 });
 }
 const pick = a => a[Math.floor(Math.random() * a.length)];
+const ENTRADA = { eloyse: 'FECHA A PORTAAAAA!!!', eloyse_preta: 'Tô muito mole mermo...', mestre: 'Aí dênto.', biel: 'Tá entendendo, major?' };
+const BORDOES = { eloyse: ['FECHA A PORTAAAA!!!', 'Aí dentu!', 'Sua gola tá errada!', 'Tô muito mole mermo', 'Sou sapatão não, porra!'], mestre: ['Aí dênto!', 'AÍ DÊNTO!!!'], biel: ['Tá entendendo, major?', 'Arroche!', 'Vixe, macho!', 'Filho....'] };
 const aim = (x, y) => Math.atan2(P.y - y, P.x - x);
 function playerFire() {
   const p = P.power;
@@ -336,7 +339,9 @@ function update(dt) {
   // chefe
   if (boss) {
     const b = boss; b.t += dt; if (b.hit > 0) b.hit -= dt;
-    if (b.enter) { b.y += 90 * dt; if (b.y >= 225) { b.y = 225; b.enter = false; b.t = 0; } }
+    if (b.sayLeft > 0) b.sayLeft -= dt;
+    if (!b.enter) { b.sayT -= dt; if (b.sayT <= 0) { b.say = pick(BORDOES[b.kind] || ['...']); b.sayLeft = 2.2; b.sayT = 5 + Math.random() * 3; } }
+    if (b.enter) { b.y += 90 * dt; if (b.y >= 225) { b.y = 225; b.enter = false; b.t = 0; b.sayLeft = 3; } }
     else {
       b.x = W / 2 + Math.sin(b.t * .7) * 140; b.y = 225 + Math.sin(b.t * 1.3) * 20;
       const mode = Math.floor(b.t / 5) % (b.kind === 'biel' ? 4 : 3), rage = b.hp < b.max * .4;
@@ -530,6 +535,11 @@ function drawHUD() {
     ctx.fillStyle = '#ff7a1a'; ctx.strokeStyle = '#3a1300'; ctx.lineWidth = 4;
     ctx.strokeText('COMBO ' + combo, W - 12, 58); ctx.fillText('COMBO ' + combo, W - 12, 58);
   }
+  if (boss && boss.sayLeft > 0 && boss.say) { ctx.font = '900 16px system-ui'; const tw = ctx.measureText(boss.say).width + 22, sy = boss.y + 100;
+    const bx = Math.max(6, Math.min(W - tw - 6, boss.x - tw / 2)); ctx.fillStyle = '#fff'; ctx.strokeStyle = '#111'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(bx, sy - 15, tw, 30, 10); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(boss.x - 8, sy - 15); ctx.lineTo(boss.x, sy - 28); ctx.lineTo(boss.x + 8, sy - 15); ctx.fill();
+    ctx.fillStyle = '#111'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(boss.say, bx + tw / 2, sy + 1); }
   // barra do chefe
   if (boss) {
     ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(60, 92, W - 120, 12);

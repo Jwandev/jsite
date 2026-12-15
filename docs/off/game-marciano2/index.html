@@ -103,7 +103,7 @@ button.big:active{transform:translateY(3px);box-shadow:0 1px 0 #1a7a33}
     </div>
     <div class="panel hidden" id="shop" style="width:min(560px,92vw)">
       <h2>🏗️ ALMOXARIFADO</h2>
-      <div style="font-size:13px;color:#9aa1b2">Gaste seus vales antes da próxima fase</div>
+      <div style="font-size:14px;color:#fff;background:rgba(0,0,0,.55);border-radius:8px;padding:6px 8px"><b style="color:#ffc531">ALMOXARIFE:</b> <span id="almoxFala">Vai levar o quê, marciano? Assina a requisição aí.</span></div>
       <div id="shopVales" style="font-size:22px;font-weight:900;color:#ffc531;margin:6px 0"></div>
       <div id="shopItens" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0 12px"></div>
       <button class="big" id="shopGo" style="font-size:16px">PRÓXIMA FASE ▶</button>
@@ -259,13 +259,13 @@ const LOJA = [
   { id: 'escudo', nome: 'Escudo 15s', desc: 'começa protegido', preco: 15, ok: () => true, f: () => P.shield = 15 },
   { id: 'amor', nome: 'Raio do Amor', desc: 'já carregado', preco: 10, ok: () => P.charge < 1, f: () => P.charge = 1 }
 ];
-function openShop() { state = 'shop'; renderShop(); showPanel('shop'); }
+function openShop() { document.getElementById('almoxFala').textContent = pick(['Vai levar o quê, marciano? Assina a requisição aí.', 'Só sai com requisição assinada, viu?', 'Chegou material novo, quer ver?', 'Devolve o que pegou da outra vez primeiro!']); state = 'shop'; renderShop(); showPanel('shop'); }
 function renderShop() {
   document.getElementById('shopVales').textContent = vales + ' vales';
   const box = document.getElementById('shopItens'); box.innerHTML = '';
   LOJA.forEach(it => { const b = document.createElement('button'); b.className = 'item'; b.disabled = vales < it.preco || !it.ok();
     b.innerHTML = '<b>' + it.nome + '</b>' + it.desc + '<br><small>' + it.preco + ' vales</small>';
-    b.onclick = () => { if (vales >= it.preco && it.ok()) { vales -= it.preco; it.f(); beep(660, .12, 'square', .05, 500); renderShop(); } }; box.appendChild(b); });
+    b.onclick = () => { if (vales >= it.preco && it.ok()) { vales -= it.preco; it.f(); document.getElementById('almoxFala').textContent = pick(['Boa escolha!', 'Anotado na requisição.', 'Cuidado com isso aí, hein!', 'Assina aqui embaixo.']); beep(660, .12, 'square', .05, 500); renderShop(); } }; box.appendChild(b); });
 }
 function spawnBoss() {
   bossCount++;
