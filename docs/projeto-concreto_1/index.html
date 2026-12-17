@@ -75,7 +75,7 @@ const EF={"V1":[[4.6,8.03,-14.51,9.73,-8.71,19.73,-17.21],[2,8.03,-8.71,-7.36,-1
  Pilar: {lon:[n,ø], est:[ø,s]}
  Laje:  {px:[ø,s], py:[ø,s], nx:[ø,s], ny:[ø,s]}  (p = positiva embaixo, n = negativa em cima; ø em mm, s em cm)
  nota: texto opcional */
-const ARM={"V1":{"inf":[2,10],"sup":[4,10],"est":[5,17,67,94]},"V2":{"inf":[2,10],"sup":[3,10],"est":[5,17,28,84]},"V3":{"inf":[3,10],"sup":[6,10,[3,3]],"est":[5,14,32,84]},"V4":{"inf":[2,10],"sup":[2,10],"est":[5,17,12,84]},"V5":{"inf":[3,10],"sup":[4,10],"est":[5,17,67,94]},"V6":{"inf":[3,10],"sup":[4,10],"est":[5,17,43,94]},"V7":{"inf":[5,10,[3,2]],"sup":[6,10,[3,3]],"est":[5,11,65,84]},"V8":{"inf":[2,10],"sup":[4,10,[2,2]],"est":[5,17,43,84]},"V9":{"inf":[2,10],"sup":[4,10],"est":[5,17,43,94]}};
+const ARM={"V1":{"inf":[2,10],"sup":[4,10],"est":[5,17,67,94],"dob":[25,1185]},"V2":{"inf":[2,10],"sup":[3,10],"est":[5,17,28,84],"dob":[30,540]},"V3":{"inf":[3,10],"sup":[6,10,[3,3]],"est":[5,14,32,84],"dob":[35,550]},"V4":{"inf":[2,10],"sup":[2,10],"est":[5,17,12,84]},"V5":{"inf":[3,10],"sup":[4,10],"est":[5,17,67,94],"dob":[30,1195]},"V6":{"inf":[3,10],"sup":[4,10],"est":[5,17,43,94]},"V7":{"inf":[5,10,[3,2]],"sup":[6,10,[3,3]],"est":[5,11,65,84],"dob":[30,795]},"V8":{"inf":[2,10],"sup":[4,10,[2,2]],"est":[5,17,43,84]},"V9":{"inf":[2,10],"sup":[4,10],"est":[5,17,43,94]}};
 const arm=(id,f)=>ARM[id+'@'+(f+1)]||ARM[id];
 
 /* ===== CENA ===== */
@@ -133,7 +133,7 @@ const passo=(a,b,s)=>reparte(Math.max(2,Math.ceil((b-a)/s-1e-6)+1),a,b);
 function contorno(n,a,b){const r=[[-a,-b],[a,-b],[a,b],[-a,b]].slice(0,n),k=Math.max(0,Math.ceil((n-4)/2));for(let i=1;i<=k;i++){const t=-1+2*i/(k+1);a>=b?r.push([t*a,-b],[t*a,b]):r.push([-a,t*b],[a,t*b])}return r.slice(0,Math.max(n,4))}
 function armar(p){const A=arm(p.id,p.f);if(aco){S.remove(aco);aco=null}if(!A)return;aco=new THREE.Group();const L=[],E=[],z1=(p.f+1)*PE,oe=A.est?A.est[0]/1000:0;
  if(p.t=='V'){const v=VIG[p.id],u=v.ap[0],w=v.ap[v.ap.length-1],a=u[1]-meia(u[0],v.e)+COB,b=w[1]+meia(w[0],v.e)-COB,h=v.b/200-COB,P=(s,t,z)=>v.e=='x'?[s,z,v.c+t]:[v.c+t,z,s];
-  for(const [k,y0] of [['inf',z1-H+COB+oe],['sup',z1-COB-oe]])if(A[k]){const [n,o,cam=[n]]=A[k],r=o/2000,q=h-oe-r;cam.forEach((m,ci)=>{const z=y0+(k=='inf'?1:-1)*(r+ci*.03),zz=k=='inf'?z+H*.45:z-H*.45;for(const t of reparte(m,-q,q))L.push([P(a,t,z),P(b,t,z),o],[P(a,t,z),P(a,t,zz),o],[P(b,t,z),P(b,t,zz),o])})}
+  for(const [k,y0] of [['inf',z1-H+COB+oe],['sup',z1-COB-oe]])if(A[k]){const [n,o,cam=[n]]=A[k],r=o/2000,q=h-oe-r;cam.forEach((m,ci)=>{const z=y0+(k=='inf'?1:-1)*(r+ci*.03),zz=k=='inf'?z+H*.45:z-(A.dob?A.dob[0]/100:H*.45);for(const t of reparte(m,-q,q))L.push([P(a,t,z),P(b,t,z),o],[P(a,t,z),P(a,t,zz),o],[P(b,t,z),P(b,t,zz),o])})}
   if(A.est)for(let k=1;k<v.ap.length;k++){const s0=v.ap[k-1][1]+meia(v.ap[k-1][0],v.e)+.03,s1=v.ap[k][1]-meia(v.ap[k][0],v.e)-.03,g=h-oe/2,zb=z1-H+COB+oe/2,zt=z1-COB-oe/2;for(const s of passo(s0,s1,A.est[1]/100)){const q=[P(s,-g,zb),P(s,g,zb),P(s,g,zt),P(s,-g,zt)];q.forEach((c,i)=>E.push([c,q[(i+1)%4],A.est[0]]))}}}
  if(p.t=='P'){const [x,y,a,b]=PIL[p.id],z0=p.f*PE,ha=a/200-COB,hb=b/200-COB;if(A.lon){const [n,o]=A.lon,r=o/2000+oe;for(const [i,j] of contorno(n,ha-r,hb-r))L.push([[x+i,z0,y+j],[x+i,z1+(p.f<3?.4:-COB),y+j],o])}
   if(A.est)for(const z of passo(z0+.04,z1-.04,A.est[1]/100)){const q=[[x-ha,z,y-hb],[x+ha,z,y-hb],[x+ha,z,y+hb],[x-ha,z,y+hb]];q.forEach((c,i)=>E.push([c,q[(i+1)%4],A.est[0]]))}}
@@ -159,8 +159,8 @@ const HAC='<defs><pattern id="cc" width="23" height="19" patternUnits="userSpace
 const desenho=(h,c,t)=>`<svg viewBox="0 0 332 ${h}" role="img" aria-label="${t}">${HAC}${c}</svg>`;
 const cotaH=(a,b,y,t)=>PT(`M${a-4} ${y}H${b+4}M${a-3} ${y+3}l6-6M${b-3} ${y+3}l6-6`,'mut',.9)+T((a+b)/2,y-5,t,'middle','m');
 function vistaViga(id,A){const v=VIG[id],a=v.ap[0][1],L=v.ap[v.ap.length-1][1]-a,X=s=>18+(s-a)/L*296,C=Math.round((L+H)*100);let y=14,c='';
- const barra=(n,N,yy,sobe)=>PT(`M16 ${yy+(sobe?-13:13)}V${yy}H316V${yy+(sobe?-13:13)}`,'aco',1.9)+T(166,yy+(sobe?16:-7),`${n[0]} ${N} ø${bit(n[1])} C=${C}${n[2]?` (${n[2].join('+')})`:''}`,'middle','a');
- if(A?.sup){c+=barra(A.sup,'N2',y+8,false);y+=34}
+ const D=A?.dob,barra=(n,N,yy,sobe)=>{const d=!sobe&&D,g=sobe?-13:d?Math.round(d[0]*.8):13,CC=d?d[1]:C;return PT(`M16 ${yy+g}V${yy}H316V${yy+g}`,'aco',1.9)+(d?T(21,yy+g/2+6,d[0],'start','a')+T(311,yy+g/2+6,d[0],'end','a'):'')+T(166,yy+(sobe?16:-7),`${n[0]} ${N} ø${bit(n[1])} C=${CC}${n[2]?` (${n[2].join('+')})`:''}`,'middle','a')};
+ if(A?.sup){c+=barra(A.sup,'N2',y+8,false);y+=D?42:34}
  for(let i=1;i<v.ap.length;i++)c+=cotaH(X(v.ap[i-1][1]),X(v.ap[i][1]),y+12,br(v.ap[i][1]-v.ap[i-1][1]));y+=20;
  c+=PT(`M12 ${y}H320V${y+34}H12Z`,'ink',1.4,'url(#cc)');if(A?.est)for(let i=1;i<v.ap.length;i++)for(const s of passo(v.ap[i-1][1]+.12,v.ap[i][1]-.12,A.est[1]/100))c+=PT(`M${X(s).toFixed(1)} ${y+4}v26`,'ink',.6);
  for(const [n,p] of v.ap)c+=PT(`M${X(p)-5} ${y+34}v15M${X(p)+5} ${y+34}v15M${X(p)-8} ${y+50}l6-3 4 5 6-4`,'ink',1.1)+T(X(p),y+68,n);y+=76;
