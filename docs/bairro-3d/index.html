@@ -15,15 +15,21 @@
 body{font:500 15px/1.5 Montserrat,system-ui,sans-serif;color:var(--tinta);-webkit-font-smoothing:antialiased}
 button,a{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid #fff;outline-offset:2px}[hidden]{display:none!important}
 #cena{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#cena.arrasta{cursor:grabbing}
-body::before{content:"";position:fixed;inset:0 0 auto;height:130px;background:linear-gradient(rgba(25,18,12,.42),transparent);z-index:1;pointer-events:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:170px;background:linear-gradient(rgba(25,18,12,.62),rgba(25,18,12,.42) 45%,transparent);z-index:1;pointer-events:none}
 .vidro{background:var(--vid);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid var(--fio)}
 header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:16px;padding:14px 22px;pointer-events:none}header>*{pointer-events:auto}
 .marca{font-weight:700;font-size:16px;text-decoration:none;min-height:44px;display:flex;align-items:center}
-#passos{list-style:none;padding:4px;display:flex;border-radius:99px;margin:0 auto}#passos button{min-height:40px;padding:0 16px;border-radius:99px;font-size:14px;color:rgba(255,250,242,.78)}#passos button:hover{color:#fff}#passos .aqui button{background:#fffaf2;color:#2a221a;font-weight:600}
+#passos{list-style:none;padding:0;display:flex;margin:0 auto;filter:drop-shadow(0 1px 3px rgba(20,12,5,.75))}
+#passos button{display:block;position:relative;width:88px;height:66px;padding:0;color:#fffaf2;font-size:13px;font-weight:600}
+#passos svg{position:absolute;left:0;top:0;width:100%;height:44px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
+#passos .base{stroke-width:1.2;opacity:.62;transition:opacity .2s}#passos .forte{stroke-width:2.3;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+#passos .aqui .forte{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.7s cubic-bezier(.45,0,.2,1)}#passos .feito .base{opacity:.9}
+#passos span{position:absolute;left:0;right:0;top:46px;line-height:18px;text-align:center;opacity:0;transition:opacity .25s}#passos .aqui span,#passos button:focus-visible span{opacity:1}
+@media(hover:hover){#passos button:hover .base,#passos button:hover span{opacity:1}#passos:hover .aqui:not(:hover) span{opacity:.5}}
 .falar{background:var(--ac);text-decoration:none;min-height:44px;display:flex;align-items:center;padding:0 20px;border-radius:99px;font-weight:600;font-size:14px}.falar:hover{background:#237a6f}
-aside{position:fixed;z-index:4;left:22px;top:84px;width:318px;transition:opacity .35s,transform .5s}body.voando aside{opacity:.55}
+aside{position:fixed;z-index:4;left:22px;top:92px;width:318px;transition:opacity .35s,transform .5s}body.voando aside{opacity:.55}
 #volta{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:17px;padding:0}#volta svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#painel{border-radius:16px;padding:18px;max-height:calc(100dvh - 176px);overflow:auto;scrollbar-width:thin}
+#painel{border-radius:16px;padding:18px;max-height:calc(100dvh - 184px);overflow:auto;scrollbar-width:thin}
 h2{font-size:21px;line-height:1.2;font-weight:600;margin-bottom:6px;text-wrap:balance}#painel p{font-size:14px;color:rgba(255,250,242,.86);margin-bottom:14px}.sub{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:14px;margin-bottom:10px}
 .ir{background:#fffaf2;color:#2a221a;border-radius:99px;min-height:44px;padding:0 20px;font-weight:600;font-size:14px}.ir.claro{background:none;border:1px solid var(--fio);color:inherit;margin-top:12px;width:100%}
 .lista{display:grid;gap:2px}.lista button{display:flex;gap:12px;align-items:center;min-height:44px;padding:0 10px;border-radius:9px;font-size:14px;text-align:left}.lista b{min-width:26px;font-size:16px}.lista button:hover,.areas button:hover{background:rgba(255,250,242,.14)}
@@ -42,7 +48,7 @@ body:not([data-et="0"]) #capa{opacity:0;transform:translateY(-90px);visibility:h
 #dica{position:fixed;z-index:6;left:0;top:0;padding:10px 14px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .15s;display:grid;font-size:14px}#dica.on{opacity:1}
 footer{position:fixed;z-index:3;inset:auto 0 0;padding:14px 22px;display:flex;justify-content:space-between;gap:20px;font-size:13px;text-shadow:0 1px 8px rgba(0,0,0,.9);pointer-events:none}
 #carga{position:fixed;inset:0;z-index:20;background:#2a231c;display:grid;place-content:center;gap:16px;text-align:center;transition:opacity .9s,visibility 0s .9s}#carga.fim{opacity:0;visibility:hidden}#carga strong{font-size:clamp(28px,4vw,44px);font-weight:500;letter-spacing:-.02em}#carga b{font-weight:500;color:#d8c6ac}#carga div{height:3px;background:rgba(255,246,232,.16);border-radius:3px;overflow:hidden}#carga i{display:block;height:100%;width:4%;background:#fffaf2;transition:width .3s}
-@media(max-width:820px){header{padding:8px 12px;gap:8px;flex-wrap:wrap;justify-content:space-between}#passos{order:3;width:100%;justify-content:space-between;margin:0}#passos button{padding:0 clamp(8px,3vw,16px);font-size:13px}.falar{min-height:44px;padding:0 16px}
+@media(max-width:820px){header{padding:8px 12px;gap:8px;flex-wrap:wrap;justify-content:space-between}#passos{order:3;width:100%;margin:0}#passos li{flex:1}#passos button{width:100%}.falar{min-height:44px;padding:0 16px}
  aside{left:12px;right:12px;width:auto;top:auto;bottom:34px}#volta{text-shadow:0 1px 8px rgba(0,0,0,.8)}#painel{max-height:44dvh;padding:14px}body[data-et="3"] #painel p{display:none}#painel p{margin-bottom:10px}.espelho button{min-height:44px}.areas{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.areas button{min-height:44px;font-size:13px;padding:0 4px;text-align:left}.lista{grid-template-columns:1fr 1fr}
  footer{padding:8px 12px;font-size:13px}footer span:last-child{display:none}#capa{padding-top:23vh}.tag{font-size:13px}.comodo span{display:none}.comodo b{padding:3px 7px;border-radius:7px;font-size:13px}.peq{display:none}body[data-et="2"] .pino span{display:none}body[data-et="2"] .pino b{border-radius:9px;padding:5px 9px;top:-56px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -51,7 +57,7 @@ footer{position:fixed;z-index:3;inset:auto 0 0;padding:14px 22px;display:flex;ju
 <body data-et="0">
 <canvas id="cena" aria-label="Maquete 3D interativa do bairro"></canvas>
 <div id="rotulos"></div>
-<header><a class="marca" href="https://juan.eng.br/">juan.eng.br</a><ol id="passos" class="vidro" aria-label="Etapas"></ol><a class="falar" href="https://juan.eng.br/#contato">Fale comigo</a></header>
+<header><a class="marca" href="https://juan.eng.br/">juan.eng.br</a><ol id="passos" aria-label="Etapas"></ol><a class="falar" href="https://juan.eng.br/#contato">Fale comigo</a></header>
 <section id="capa"><h1>Do bairro ao apartamento</h1><p>Uma maquete viva: clique, role ou deslize e a câmera voa até a próxima etapa.</p><button class="ir" id="explorar">Explorar</button></section>
 <aside><button id="volta" hidden aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span></span></button><div id="painel" class="vidro" hidden></div></aside>
 <div id="dica" class="vidro" role="status"></div>

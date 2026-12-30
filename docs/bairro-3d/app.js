@@ -113,8 +113,10 @@ async function inicia(){
   for(const n in LADO)tag('',()=>loc(st.b,LADO[n][0]*8,pisoY(st.k||1)+3,LADO[n][1]*4.2),()=>st.et==4&&!st.n&&!abrindo,()=>{st.n=+n;vai(4)},'pino u'+n);
   // ---- navegação ----
   const NOMES=['Rua','Bairro','Quadra','Prédio','Planta'];let abrindo=false,vez=0;
-  $('#passos').innerHTML=NOMES.map((n,i)=>`<li><button data-i="${i}">${n}</button></li>`).join('');
-  $('#passos').onclick=e=>{const i=e.target.dataset?.i;if(i!=null)vai(+i)};
+  // desenhos da navegação (provisórios): trocar o traço aqui quando houver uma versão melhor
+  const TRACOS=['M0 40H70M18 40V26M18 26a8 8 0 1 1 .1 0M36 37v-1l4-5h12l5 5h5v1M39 37a3 3 0 1 0 6 0a3 3 0 1 0-6 0M53 37a3 3 0 1 0 6 0a3 3 0 1 0-6 0','M0 40H70M4 40V29l7-6 7 6v11M18 40V29l7-6 7 6v11M32 40V29l7-6 7 6v11M46 40V29l7-6 7 6v11','M0 40H70M6 40V18h14v22M28 40V12h14v28M50 40V18h14v22M6 25h14M6 32h14M28 19h14M28 26h14M28 33h14M50 25h14M50 32h14','M0 40H70M16 40V2h38v38M16 10h38M16 18h38M16 26h38M16 34h38M29 2v32M41 2v32','M0 40H70M12 40V6h46v34M34 6v14M12 24h14M42 24h16M34 30v10M26 24a8 8 0 0 1 8 8'];
+  $('#passos').innerHTML=NOMES.map((n,i)=>`<li><button data-i="${i}" aria-label="${n}"><svg viewBox="0 0 70 42" preserveAspectRatio="none" aria-hidden="true"><path class="base" vector-effect="non-scaling-stroke" d="${TRACOS[i]}"/><path class="forte" pathLength="1" d="${TRACOS[i]}"/></svg><span>${n}</span></button></li>`).join('');
+  $('#passos').onclick=e=>{const i=e.target.closest('button')?.dataset.i;if(i!=null)vai(+i)};
   const mostraCaixas=()=>{caixas.visible=st.et==3&&!voo;caixas.position.copy(predios[st.b].position);caixas.rotation.copy(predios[st.b].rotation);for(const m of caixas.children){const{k,n,e}=m.userData,s=situ(st.b,k,n),h=foco&&foco.k==k&&foco.n==n;m.material.color.set(SIT[s][1]);m.material.opacity=h?.5:.17;e.material.color.set(h?'#ffffff':SIT[s][1]);e.material.opacity=h?1:.55}suja=2};
   const troca=b=>{predios.forEach((g,i)=>g.children.forEach(m=>m.material=(i==b?matsC:mats)[m.userData.mat]))};
   const hash=()=>{const h=st.et==0?'rua':st.et==1?'bairro':st.et==2?'quadra':st.et==3?'predio-'+LETRAS[st.b].toLowerCase():'planta-'+LETRAS[st.b].toLowerCase()+'-'+(st.n?unid(st.k,st.n):'andar'+st.k);try{history.replaceState(null,'','#'+h)}catch(e){}};
